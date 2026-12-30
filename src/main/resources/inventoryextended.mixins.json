@@ -29,6 +29,7 @@
     "quickmove.MerchantMenuTradeQuickMove"
   ],
   "client": [
+    "core.AbstractContainerScreenAccessor",
     "core.CreativeModeInventoryScreenMixin",
     "core.AbstractContainerScreenOffhandSwap",
     "core.BookEditScreenOffhand",

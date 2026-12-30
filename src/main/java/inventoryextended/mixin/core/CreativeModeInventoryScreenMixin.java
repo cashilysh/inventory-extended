@@ -1,21 +1,24 @@
 package inventoryextended.mixin.core;
 
 import inventoryextended.InventoryExtended;
-import java.lang.reflect.Field;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.tabs.TabNavigationBar;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.ItemPickerMenu;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(CreativeModeInventoryScreen.class)
@@ -24,23 +27,20 @@ public abstract class CreativeModeInventoryScreenMixin {
     @Shadow
     private Slot destroyItemSlot;
 
+    @Shadow
+    private TabNavigationBar tabBarTop;
+
+    @Shadow
+    private TabNavigationBar tabBarBottom;
+
+    @Shadow
+    private EditBox searchBox;
+
     private static final int HEIGHT_EXTENDED = 194;
     private static final int HEIGHT_VANILLA = 136;
-    private static Field imageHeightField;
-    private static Field topPosField;
 
-    static {
-        try {
-            imageHeightField = net.minecraft.client.gui.screens.inventory
-                    .AbstractContainerScreen.class.getDeclaredField("imageHeight");
-            imageHeightField.setAccessible(true);
-            topPosField = net.minecraft.client.gui.screens.inventory
-                    .AbstractContainerScreen.class.getDeclaredField("topPos");
-            topPosField.setAccessible(true);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+    @Invoker("updateSlotWidgets")
+    protected abstract void inventoryextended$updateSlotWidgets();
 
     @ModifyArg(
             method = "handleHotbarLoadOrSave",
@@ -54,29 +54,23 @@ public abstract class CreativeModeInventoryScreenMixin {
         return slot + 27;
     }
 
-    @ModifyConstant(
-            method = "slotClicked",
-            constant = @Constant(intValue = 36),
-            require = 1
-    )
-    private int fixSlotClickedHotbarSave(int original) {
-        return original + 27;
-    }
-
     @Inject(
             method = "slotClicked",
             at = @At("TAIL")
     )
     private void syncCreativeHotbarSlot(
-            Slot slot,
+            SlotWidget slotWidget,
             int slotIndex,
             int button,
-            net.minecraft.world.inventory.ContainerInput clickType,
+            ContainerInput clickType,
             CallbackInfo ci
     ) {
         CreativeModeInventoryScreen self =
                 (CreativeModeInventoryScreen) (Object) this;
         if (self.isInventoryOpen()) return;
+        if (slotWidget == null) return;
+
+        Slot slot = slotWidget.slot();
         if (slot == null) return;
 
         Minecraft mc = Minecraft.getInstance();
@@ -95,18 +89,18 @@ public abstract class CreativeModeInventoryScreenMixin {
             at = @At("HEAD")
     )
     private void debugSlotClicked(
-            Slot slot,
+            SlotWidget slotWidget,
             int slotIndex,
             int button,
-            net.minecraft.world.inventory.ContainerInput clickType,
+            ContainerInput clickType,
             CallbackInfo ci
     ) {
         CreativeModeInventoryScreen self =
                 (CreativeModeInventoryScreen) (Object) this;
         if (self.isInventoryOpen()) return;
 
-        String slotClass = slot != null
-                ? slot.getClass().getSimpleName()
+        String slotClass = slotWidget != null
+                ? slotWidget.slot().getClass().getSimpleName()
                 : "null";
         boolean hasCarried = !self.getMenu().getCarried().isEmpty();
 
@@ -119,89 +113,86 @@ public abstract class CreativeModeInventoryScreenMixin {
     }
 
     @Inject(
-            method = "selectTab",
+            method = "showTab",
             at = @At("TAIL")
     )
     private void repositionExtendedSlots(
-            net.minecraft.world.item.CreativeModeTab tab,
+            CreativeModeTab tab,
             CallbackInfo ci
     ) {
         CreativeModeInventoryScreen self =
                 (CreativeModeInventoryScreen) (Object) this;
+        AbstractContainerScreenAccessor screen =
+                (AbstractContainerScreenAccessor) this;
 
         boolean isInventory = self.isInventoryOpen();
+        int targetHeight = isInventory ? HEIGHT_EXTENDED : HEIGHT_VANILLA;
+        int targetTop = (self.height - targetHeight) / 2;
 
-        try {
-            if (isInventory) {
-                imageHeightField.setInt(this, HEIGHT_EXTENDED);
-                topPosField.setInt(this,
-                        (self.height - HEIGHT_EXTENDED) / 2);
-            } else {
-                imageHeightField.setInt(this, HEIGHT_VANILLA);
-                topPosField.setInt(this,
-                        (self.height - HEIGHT_VANILLA) / 2);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        screen.setImageHeight(targetHeight);
+        screen.setTopPos(targetTop);
 
-        if (!isInventory) return;
+        if (isInventory) {
+            ItemPickerMenu menu = (ItemPickerMenu) self.getMenu();
 
-        ItemPickerMenu menu = (ItemPickerMenu) self.getMenu();
-
-        if (InventoryExtended.debug) {
-            System.out.println("[InventoryExtended] selectTab inventory reposition: "
-                    + menu.slots.size() + " slots");
-        }
-
-        int j = 0;
-        for (Slot slot : menu.slots) {
-            SlotAccessor a = (SlotAccessor) (Object) slot;
-            int oldX = a.getX();
-            int oldY = a.getY();
-
-            if (j >= 9 && j < 63) {
-                int pos = j - 9;
-                int row = pos / 9;
-                int col = pos % 9;
-                a.setX(9 + col * 18);
-                a.setY(54 + row * 18);
-                if (InventoryExtended.debug) {
-                    System.out.println("[InventoryExtended]   INV " + j
-                            + " r=" + row + " c=" + col
-                            + " (" + oldX + "," + oldY
-                            + ") -> (" + a.getX() + "," + a.getY() + ")");
-                }
-            } else if (j >= 63 && j < 72) {
-                int col = j - 63;
-                a.setX(9 + col * 18);
-                a.setY(166);
-                if (InventoryExtended.debug) {
-                    System.out.println("[InventoryExtended]   HOTBAR " + j
-                            + " c=" + col
-                            + " (" + oldX + "," + oldY
-                            + ") -> (" + a.getX() + "," + a.getY() + ")");
-                }
-            } else if (j == 72) {
-                a.setX(35);
-                a.setY(20);
-                if (InventoryExtended.debug) {
-                    System.out.println("[InventoryExtended]   OFFHAND "
-                            + " (" + oldX + "," + oldY
-                            + ") -> (" + a.getX() + "," + a.getY() + ")");
-                }
-            }
-            j++;
-        }
-
-        if (destroyItemSlot != null) {
-            SlotAccessor a = (SlotAccessor) (Object) destroyItemSlot;
-            a.setX(173);
-            a.setY(166);
             if (InventoryExtended.debug) {
-                System.out.println("[InventoryExtended]   TRASH -> ("
-                        + a.getX() + "," + a.getY() + ")");
+                System.out.println("[InventoryExtended] showTab inventory reposition: "
+                        + menu.slots.size() + " slots");
             }
+
+            for (Slot slot : menu.slots) {
+                if (slot == this.destroyItemSlot) {
+                    SlotAccessor a = (SlotAccessor) (Object) slot;
+                    a.setX(173);
+                    a.setY(166);
+                    continue;
+                }
+
+                int ix = slot.getContainerSlot();
+                int x;
+                int y;
+
+                if (ix >= 9 && ix <= 62) {
+                    int pos = ix - 9;
+                    int row = pos / 9;
+                    int col = pos % 9;
+                    x = 9 + col * 18;
+                    y = 54 + row * 18;
+                } else if (ix >= 63 && ix <= 71) {
+                    int col = ix - 63;
+                    x = 9 + col * 18;
+                    y = 166;
+                } else if (ix == 72) {
+                    x = 35;
+                    y = 20;
+                } else {
+                    // Armor slots 5-8 keep their vanilla creative positions.
+                    continue;
+                }
+
+                SlotAccessor a = (SlotAccessor) (Object) slot;
+                a.setX(x);
+                a.setY(y);
+            }
+        }
+
+        this.inventoryextended$updateSlotWidgets();
+
+        int left = screen.getLeftPos();
+        int width = screen.getImageWidth();
+        if (this.tabBarTop != null) {
+            this.tabBarTop.setX(left);
+            this.tabBarTop.setY(targetTop - 32 + 4);
+            this.tabBarTop.arrangeElements(width);
+        }
+        if (this.tabBarBottom != null) {
+            this.tabBarBottom.setX(left);
+            this.tabBarBottom.setY(targetTop + targetHeight - 4);
+            this.tabBarBottom.arrangeElements(width);
+        }
+        if (this.searchBox != null) {
+            this.searchBox.setX(left + 82);
+            this.searchBox.setY(targetTop + 6);
         }
     }
 }

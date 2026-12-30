@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 public abstract class AbstractContainerScreenOffhandSwap {
 
     @ModifyConstant(
-        method = "checkHotbarKeyPressed",
+        method = "checkHotbarSwap",
         constant = @Constant(intValue = 40)
     )
     private int modifySwapOffhandAction(int original) {

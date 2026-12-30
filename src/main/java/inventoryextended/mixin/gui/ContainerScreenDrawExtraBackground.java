@@ -1,9 +1,9 @@
 package inventoryextended.mixin.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -33,9 +33,9 @@ public abstract class ContainerScreenDrawExtraBackground extends AbstractContain
     }
 
     @Inject(method = "extractBackground", at = @At("RETURN"))
-    protected void drawBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    protected void drawBackground(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, INVTEXTURE, i, j + this.containerRows * 18 + 73, 0.0F, 126.0F, this.imageWidth, 96, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, INVTEXTURE, i, j + this.containerRows * 18 + 73, 0.0F, 126.0F, this.imageWidth, 96, 256, 256);
     }
 }

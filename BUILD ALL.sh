@@ -1,4 +1,5 @@
 #!/bin/bash
+#USER
 
 # Set the window title
 export FOLDER_NAME=${PWD##*/}
@@ -29,9 +30,9 @@ build_version() {
 echo "Building mod for all Minecraft versions..."
 # ./gradlew clean
 
-build_version "26.1.2"
-build_version "26.2"
-build_version "26.3"
+
+build_version "26.4"
+build_version "26.4.1"
 
 
 
