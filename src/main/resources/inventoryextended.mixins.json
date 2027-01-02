@@ -43,7 +43,9 @@
     "gui.HopperDrawExtraBackground",
     "gui.MerchantDrawExtraBackground",
     "gui.ShulkerDrawExtraBackground",
-    "compat.ipn.IpnSortingButtonMixin"
+    "compat.ipn.IpnSortingButtonMixin",
+    "compat.ipn.IpnAutoRefillMixin",
+    "compat.ipn.IpnInventoryKtMixin"
   ],
   "injectors": {
     "defaultRequire": 1
