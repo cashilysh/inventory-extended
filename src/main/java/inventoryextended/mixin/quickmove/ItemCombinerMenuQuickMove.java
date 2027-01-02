@@ -1,5 +1,6 @@
 package inventoryextended.mixin.quickmove;
 
+import inventoryextended.InventoryExtendedConfig;
 import net.minecraft.world.inventory.ItemCombinerMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -14,6 +15,6 @@ public abstract class ItemCombinerMenuQuickMove {
             constant = @Constant(intValue = 27)
     )
     private int modifyItemCombinerInventorySlotEnd(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 }

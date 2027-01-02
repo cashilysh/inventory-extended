@@ -1,5 +1,6 @@
 package inventoryextended.mixin.quickmove;
 
+import inventoryextended.InventoryExtendedConfig;
 import net.minecraft.world.inventory.BrewingStandMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -14,7 +15,7 @@ public abstract class BrewingStandMenuQuickMove {
             constant = @Constant(intValue = 32)
     )
     private int modifyBrewingUseRowStart(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 
     @ModifyConstant(
@@ -22,6 +23,6 @@ public abstract class BrewingStandMenuQuickMove {
             constant = @Constant(intValue = 41)
     )
     private int modifyBrewingSlotCount(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 }

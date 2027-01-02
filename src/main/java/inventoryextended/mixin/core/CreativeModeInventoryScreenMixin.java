@@ -1,6 +1,7 @@
 package inventoryextended.mixin.core;
 
 import inventoryextended.InventoryExtended;
+import inventoryextended.InventoryExtendedConfig;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
@@ -36,7 +37,6 @@ public abstract class CreativeModeInventoryScreenMixin {
     @Shadow
     private EditBox searchBox;
 
-    private static final int HEIGHT_EXTENDED = 194;
     private static final int HEIGHT_VANILLA = 136;
 
     @Invoker("updateSlotWidgets")
@@ -51,7 +51,7 @@ public abstract class CreativeModeInventoryScreenMixin {
             index = 1
     )
     private static int fixCreativeHotbarSync(int slot) {
-        return slot + 27;
+        return slot + InventoryExtendedConfig.extraSlots();
     }
 
     @Inject(
@@ -80,7 +80,7 @@ public abstract class CreativeModeInventoryScreenMixin {
         if (containerSlot >= 0 && containerSlot < 9) {
             ItemStack stack = slot.getItem().copy();
             mc.gameMode.handleCreativeModeItemAdd(
-                    stack, 63 + containerSlot);
+                    stack, 36 + InventoryExtendedConfig.extraSlots() + containerSlot);
         }
     }
 
@@ -126,7 +126,9 @@ public abstract class CreativeModeInventoryScreenMixin {
                 (AbstractContainerScreenAccessor) this;
 
         boolean isInventory = self.isInventoryOpen();
-        int targetHeight = isInventory ? HEIGHT_EXTENDED : HEIGHT_VANILLA;
+        int extraSlots = InventoryExtendedConfig.extraSlots();
+        int extraPx = InventoryExtendedConfig.extraPixels();
+        int targetHeight = isInventory ? HEIGHT_VANILLA + extraPx : HEIGHT_VANILLA;
         int targetTop = (self.height - targetHeight) / 2;
 
         screen.setImageHeight(targetHeight);
@@ -140,11 +142,17 @@ public abstract class CreativeModeInventoryScreenMixin {
                         + menu.slots.size() + " slots");
             }
 
+            int mainEnd = 35 + extraSlots;
+            int hotbarStart = 36 + extraSlots;
+            int hotbarEnd = 44 + extraSlots;
+            int offhandIdx = 45 + extraSlots;
+            int hotbarY = 112 + extraPx;
+
             for (Slot slot : menu.slots) {
                 if (slot == this.destroyItemSlot) {
                     SlotAccessor a = (SlotAccessor) (Object) slot;
                     a.setX(173);
-                    a.setY(166);
+                    a.setY(hotbarY);
                     continue;
                 }
 
@@ -152,17 +160,17 @@ public abstract class CreativeModeInventoryScreenMixin {
                 int x;
                 int y;
 
-                if (ix >= 9 && ix <= 62) {
+                if (ix >= 9 && ix <= mainEnd) {
                     int pos = ix - 9;
                     int row = pos / 9;
                     int col = pos % 9;
                     x = 9 + col * 18;
                     y = 54 + row * 18;
-                } else if (ix >= 63 && ix <= 71) {
-                    int col = ix - 63;
+                } else if (ix >= hotbarStart && ix <= hotbarEnd) {
+                    int col = ix - hotbarStart;
                     x = 9 + col * 18;
-                    y = 166;
-                } else if (ix == 72) {
+                    y = hotbarY;
+                } else if (ix == offhandIdx) {
                     x = 35;
                     y = 20;
                 } else {

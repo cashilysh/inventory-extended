@@ -50,9 +50,9 @@ public class ContainerBackgroundGameTest implements FabricClientGameTest {
                     InventoryScreen screen = new InventoryScreen(mc.player);
                     int height = (int) f.get(screen);
 
-                    if (height != 226) {
+                    if (height != 220) {
                         throw new AssertionError(
-                            "ContainerScreenHeight: imageHeight should be 226, got "
+                            "ContainerScreenHeight: imageHeight should be 220, got "
                             + height);
                     }
                 } catch (NoSuchFieldException e) {

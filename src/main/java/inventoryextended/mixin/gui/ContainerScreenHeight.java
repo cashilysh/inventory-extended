@@ -1,32 +1,24 @@
 package inventoryextended.mixin.gui;
 
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.BeaconScreen;
-import net.minecraft.client.gui.screens.inventory.HopperScreen;
-import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
-import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.injection.*;
-
+import inventoryextended.InventoryExtendedConfig;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-
-
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 @SuppressWarnings({"overwrite", "MissingJavadoc"})
-//@Environment(EnvType.CLIENT)
 @Mixin(AbstractContainerScreen.class)
 public abstract class ContainerScreenHeight {
 
-
 	@Shadow
 	protected int inventoryLabelY;
-	
+
 	@ModifyConstant(method = "*", constant = @Constant(intValue = 166), require = 1)
 	private static int backgroundHeightExtender(int backgroundHeight) {
-		return backgroundHeight + 60;    //for all screens - shifts texture/GUI
+		return backgroundHeight + InventoryExtendedConfig.extraPixels();
 	}
 
 	@ModifyArg(
@@ -39,9 +31,6 @@ public abstract class ContainerScreenHeight {
 			index = 3  // 0=font, 1=text, 2=x, 3=y, 4=color, 5=shadow
 	)
 	private int adjustInventoryLabelY(int originalY) {
-		Object self = (Object) this;
-		return originalY - (self instanceof ShulkerBoxScreen || self instanceof HopperScreen || self instanceof BeaconScreen ? 52 : 58);
+		return originalY - InventoryExtendedConfig.extraPixels();
 	}
-	
-
 }

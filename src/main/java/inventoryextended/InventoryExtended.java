@@ -12,6 +12,8 @@ public class InventoryExtended implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("InventoryExtended mod initialized!");
+        InventoryExtendedConfig.load();
+        LOGGER.info("InventoryExtended mod initialized with {} extra rows (+{} slots)!",
+                InventoryExtendedConfig.extraRows(), InventoryExtendedConfig.extraSlots());
     }
 }

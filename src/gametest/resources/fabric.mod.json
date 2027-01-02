@@ -11,6 +11,7 @@
       "inventoryextended.gametest.QuickMoveOtherMenusGameTest",
       "inventoryextended.gametest.ArmorOffhandGameTest",
       "inventoryextended.gametest.PersistenceGameTest",
+      "inventoryextended.gametest.OverflowRecoveryGameTest",
       "inventoryextended.gametest.CreativeExtendedSlotGameTest",
       "inventoryextended.gametest.OffhandSwapGameTest",
       "inventoryextended.gametest.BookEditingGameTest",

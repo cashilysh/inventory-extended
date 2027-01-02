@@ -1,0 +1,11 @@
+{
+  "inventoryextended.config.title": "Inventory: Extended",
+  "inventoryextended.config.extra_rows": "Extra Rows: %s (+%s slots, %s total rows)",
+  "inventoryextended.config.reset": "Reset",
+  "inventoryextended.config.restart_note": "Changes take effect after restarting Minecraft.",
+  "inventoryextended.config.restart_pending": "Restart required to apply (currently active: %s).",
+  "inventoryextended.config.shrink_warning": "Warning: Removing %s row(s) (%s slots) shrinks your inventory!",
+  "inventoryextended.config.shrink_warning_detail": "Overflow items will be moved into free slots or dropped at your feet on load.",
+  "inventoryextended.config.multiplayer_note": "Must match on client and server in multiplayer.",
+  "inventoryextended.message.overflow_recovered": "Inventory: Extended recovered %s item stack(s) from removed slots (%s dropped at your feet)."
+}

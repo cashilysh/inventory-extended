@@ -1,5 +1,6 @@
 package inventoryextended.mixin.core;
 
+import inventoryextended.InventoryExtendedConfig;
 import net.minecraft.world.inventory.MerchantMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -14,7 +15,7 @@ public abstract class MerchantMenuTradeRange {
             constant = @Constant(intValue = 39)
     )
     private int modifyMerchantTryMoveRange(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 
     @ModifyConstant(
@@ -22,6 +23,6 @@ public abstract class MerchantMenuTradeRange {
             constant = @Constant(intValue = 39)
     )
     private int modifyMerchantPaymentRange(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 }
