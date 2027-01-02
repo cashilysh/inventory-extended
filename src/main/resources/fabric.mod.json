@@ -15,6 +15,9 @@
     "entrypoints": {
         "main": [
             "inventoryextended.InventoryExtended"
+        ],
+        "client": [
+            "inventoryextended.InventoryExtendedClient"
         ]
     },
     "mixins": [

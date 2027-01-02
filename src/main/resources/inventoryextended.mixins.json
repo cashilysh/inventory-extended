@@ -2,6 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "inventoryextended.mixin",
+  "plugin": "inventoryextended.mixin.InventoryExtendedMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "core.ExtendPlayerInventory",
@@ -41,7 +42,10 @@
     "gui.BeaconDrawExtraBackground",
     "gui.HopperDrawExtraBackground",
     "gui.MerchantDrawExtraBackground",
-    "gui.ShulkerDrawExtraBackground"
+    "gui.ShulkerDrawExtraBackground",
+    "compat.ipn.IpnSortingButtonMixin",
+    "compat.ipn.IpnAutoRefillMixin",
+    "compat.ipn.IpnInventoryKtMixin"
   ],
   "injectors": {
     "defaultRequire": 1
