@@ -15,6 +15,9 @@
     "entrypoints": {
         "main": [
             "inventoryextended.InventoryExtended"
+        ],
+        "modmenu": [
+            "inventoryextended.compat.ModMenuIntegration"
         ]
     },
     "mixins": [

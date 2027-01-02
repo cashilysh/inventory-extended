@@ -1,5 +1,6 @@
 package inventoryextended.mixin.quickmove;
 
+import inventoryextended.InventoryExtendedConfig;
 import net.minecraft.world.inventory.EnchantmentMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -15,6 +16,6 @@ public abstract class EnchantmentMenuQuickMove {
             require = 1
     )
     private int modifyEnchantmentSlotCount(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 }

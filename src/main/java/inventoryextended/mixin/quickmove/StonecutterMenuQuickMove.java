@@ -1,5 +1,6 @@
 package inventoryextended.mixin.quickmove;
 
+import inventoryextended.InventoryExtendedConfig;
 import net.minecraft.world.inventory.StonecutterMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -14,7 +15,7 @@ public abstract class StonecutterMenuQuickMove {
             constant = @Constant(intValue = 29)
     )
     private int modifyStonecutterUseRowStart(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 
     @ModifyConstant(
@@ -22,6 +23,6 @@ public abstract class StonecutterMenuQuickMove {
             constant = @Constant(intValue = 38)
     )
     private int modifyStonecutterSlotCount(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 }

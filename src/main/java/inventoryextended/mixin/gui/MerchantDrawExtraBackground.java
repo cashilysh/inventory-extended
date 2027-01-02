@@ -1,5 +1,6 @@
 package inventoryextended.mixin.gui;
 
+import inventoryextended.InventoryExtendedConfig;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.network.chat.Component;
@@ -18,11 +19,11 @@ public abstract class MerchantDrawExtraBackground extends AbstractContainerScree
 
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;<init>(Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;II)V"), index = 4)
     private static int modifyImageHeight(int originalHeight) {
-        return originalHeight + 52;
+        return originalHeight + InventoryExtendedConfig.extraPixels();
     }
 
     @ModifyArg(method = "extractLabels", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)V", ordinal = 2), index = 3)
     private int adjustInventoryLabelY(int originalY) {
-        return originalY - 51;
+        return originalY - InventoryExtendedConfig.extraPixels();
     }
 }

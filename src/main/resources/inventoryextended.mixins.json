@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "core.ExtendPlayerInventory",
+    "core.InventoryOverflowRecovery",
     "core.RemapPlayerSlots",
     "core.GlobalDrawExtraSlots",
     "core.SlotAccessor",
@@ -41,7 +42,8 @@
     "gui.BeaconDrawExtraBackground",
     "gui.HopperDrawExtraBackground",
     "gui.MerchantDrawExtraBackground",
-    "gui.ShulkerDrawExtraBackground"
+    "gui.ShulkerDrawExtraBackground",
+    "gui.DynamicBackgroundBlitMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,5 +1,6 @@
 package inventoryextended.mixin.quickmove;
 
+import inventoryextended.InventoryExtendedConfig;
 import net.minecraft.world.inventory.CartographyTableMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -14,7 +15,7 @@ public abstract class CartographyTableMenuQuickMove {
             constant = @Constant(intValue = 30)
     )
     private int modifyCartographyUseRowStart(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 
     @ModifyConstant(
@@ -22,6 +23,6 @@ public abstract class CartographyTableMenuQuickMove {
             constant = @Constant(intValue = 39)
     )
     private int modifyCartographySlotCount(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 }

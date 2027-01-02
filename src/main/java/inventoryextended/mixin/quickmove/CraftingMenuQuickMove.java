@@ -1,5 +1,6 @@
 package inventoryextended.mixin.quickmove;
 
+import inventoryextended.InventoryExtendedConfig;
 import net.minecraft.world.inventory.CraftingMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -14,7 +15,7 @@ public abstract class CraftingMenuQuickMove {
             constant = @Constant(intValue = 37)
     )
     private int modifyCraftingUseRowStart(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 
     @ModifyConstant(
@@ -22,6 +23,6 @@ public abstract class CraftingMenuQuickMove {
             constant = @Constant(intValue = 46)
     )
     private int modifyCraftingSlotCount(int original) {
-        return original + 27;
+        return original + InventoryExtendedConfig.extraSlots();
     }
 }

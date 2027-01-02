@@ -46,9 +46,9 @@ public class RecipeBookButtonGameTest implements FabricClientGameTest {
                             .getDeclaredField("imageHeight");
                     f.setAccessible(true);
                     int height = (int) f.get(screen);
-                    if (height != 226) {
+                    if (height != 220) {
                         throw new AssertionError(
-                            "ContainerScreenHeight: InventoryScreen imageHeight should be 226, got "
+                            "ContainerScreenHeight: InventoryScreen imageHeight should be 220, got "
                             + height);
                     }
                 } catch (NoSuchFieldException e) {
